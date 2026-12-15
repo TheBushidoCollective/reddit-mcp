@@ -17,6 +17,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     env:
+      # Recording is deferred until repository-wide GCP trust is narrowed.
+      ACTIONS_CACHE_MODE: read
       STOOP_FULL: ${{ github.event_name == 'schedule' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
