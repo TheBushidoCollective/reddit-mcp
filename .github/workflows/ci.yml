@@ -10,6 +10,7 @@ on:
 # Read only, and no id-token. This job never needs to reach GCP: everything it
 # checks is answerable from the checkout, so it stays runnable on a fork's pull
 # request without handing that fork an identity.
+# Recording is unattested: trust admits PR subjects; see reddit-mcp#6 and stoop#426.
 permissions:
   contents: read
 
@@ -17,8 +18,6 @@ jobs:
   test:
     runs-on: ubuntu-latest
     env:
-      # Recording is deferred until repository-wide GCP trust is narrowed.
-      ACTIONS_CACHE_MODE: read
       STOOP_FULL: ${{ github.event_name == 'schedule' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
