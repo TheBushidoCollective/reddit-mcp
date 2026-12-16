@@ -1,5 +1,7 @@
 # reddit-mcp
 
+[![Net CI time saved in this repository over the last 30 days](https://metrics.stoop.build/b/nptmcs7cem3qqlqf4pah4oynsq.svg)](https://stoop.build/docs/privacy.html#totals)
+
 An MCP server for Reddit that runs two ways.
 
 Hosted, it sits behind an OAuth 2.1 authorization server of its own and accepts
