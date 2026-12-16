@@ -1,6 +1,6 @@
 # reddit-mcp
 
-[![Net CI time saved in this repository over the last 30 days](https://metrics.stoop.build/b/nptmcs7cem3qqlqf4pah4oynsq.svg)](https://stoop.build/docs/privacy.html#totals)
+[![Net CI time saved in this repository over the last 30 days](https://metrics.stoop.build/b/nptmcs7cem3qqlqf4pah4oynsq.svg)](https://metrics.stoop.build/r/nptmcs7cem3qqlqf4pah4oynsq)
 
 An MCP server for Reddit that runs two ways.
 
