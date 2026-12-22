@@ -7,15 +7,14 @@ on:
   schedule:
     - cron: "23 7 * * *"
 
-# Read only, and no id-token. This job never needs to reach GCP: everything it
-# checks is answerable from the checkout, so it stays runnable on a fork's pull
-# request without handing that fork an identity.
-# Recording is unattested: trust admits PR subjects; see reddit-mcp#6 and stoop#426.
+# Pull requests keep read-only access and no cloud identity (reddit-mcp#6).
+# The same checks on a main push can use Stoop's managed pass service.
 permissions:
   contents: read
 
 jobs:
   test:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     env:
       STOOP_FULL: ${{ github.event_name == 'schedule' && '1' || '0' }}
@@ -48,6 +47,36 @@ jobs:
         shell: stoop sh {0}
         run: npm run typecheck
 
+      - name: Test
+        shell: stoop sh {0}
+        run: npm test
+
+  test-main:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install
+        run: npm ci
+      - uses: jwaldrip/stoop@v0
+        with:
+          scope: reddit-ci
+          shared-passes: ${{ github.event.sender.type == 'User' && !endsWith(github.triggering_actor, '[bot]') && 'managed' || '' }}
+        env:
+          STOOP_SECRET_KEY: ${{ github.event.sender.type == 'User' && !endsWith(github.triggering_actor, '[bot]') && secrets.STOOP_SECRET_KEY || '' }}
+      - name: Lint
+        shell: stoop sh {0}
+        run: npm run lint
+      - name: Typecheck
+        shell: stoop sh {0}
+        run: npm run typecheck
       - name: Test
         shell: stoop sh {0}
         run: npm test
